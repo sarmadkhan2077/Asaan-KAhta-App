@@ -1,0 +1,36 @@
+name: asankata_app
+description: "AsaanKata - Digital Business Ledger System (Frontend)"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management (as per SRS 1.11.6)
+  flutter_riverpod: ^2.5.1
+
+  # Navigation (as per SRS 1.11.6)
+  go_router: ^14.2.0
+
+  # UI / Icons / Fonts
+  cupertino_icons: ^1.0.6
+  google_fonts: ^6.2.1
+  fl_chart: ^0.68.0          # for dashboard graphs & reports charts
+  intl: ^0.19.0              # currency & date formatting
+  flutter_svg: ^2.0.10       # vector icons/illustrations
+
+  # Form & UX helpers
+  pin_code_fields: ^8.0.1    # OTP / email verification
+  shimmer: ^3.0.0            # loading skeletons
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
