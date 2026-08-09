@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
-import '../../domain/dashboard_models.dart';
+import '../../feature/dashboard/domain/dashboard_models.dart';
 import 'section_card.dart';
 
 /// FR-DASH-016 – Business Health Indicator.

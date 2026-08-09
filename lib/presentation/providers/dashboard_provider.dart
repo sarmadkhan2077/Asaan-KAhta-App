@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../domain/dashboard_models.dart';
+import '../../feature/dashboard/domain/dashboard_models.dart';
 
 /// FR-DASH-017 – Role-Based Dashboard.
 /// Controls which widget sections are visible for the logged-in role.

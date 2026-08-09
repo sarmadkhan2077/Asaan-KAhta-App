@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/constants/app_colors.dart';
-import '../../domain/dashboard_models.dart';
+import '../../feature/dashboard/domain/dashboard_models.dart';
 import 'section_card.dart';
 
 /// FR-DASH-008 – Expense Analytics: category-wise breakdown shown as a

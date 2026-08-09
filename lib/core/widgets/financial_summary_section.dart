@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/constants/app_colors.dart';
-import '../../domain/dashboard_models.dart';
+import '../../feature/dashboard/domain/dashboard_models.dart';
 
 /// FR-DASH-002 – Financial Summary Cards.
 /// Each card: current value, % change vs previous period, last updated.

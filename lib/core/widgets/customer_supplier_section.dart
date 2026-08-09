@@ -13,6 +13,8 @@ class CustomerSupplierSection extends StatelessWidget {
   final int totalSuppliers;
   final double outstandingSupplierPayments;
   final int activeSuppliers;
+  final VoidCallback? onCustomerTap;
+  final VoidCallback? onSupplierTap;
 
   const CustomerSupplierSection({
     super.key,
@@ -22,6 +24,8 @@ class CustomerSupplierSection extends StatelessWidget {
     required this.totalSuppliers,
     required this.outstandingSupplierPayments,
     required this.activeSuppliers,
+    this.onCustomerTap,
+    this.onSupplierTap,
   });
 
   @override
@@ -31,37 +35,45 @@ class CustomerSupplierSection extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: SectionCard(
-            title: 'Customers',
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('$totalCustomers',
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-                const Text('Total customers',
-                    style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
-                const SizedBox(height: 10),
-                _miniRow(Icons.person_add_alt_1_rounded, '+$newCustomersThisMonth this month', AppColors.success),
-                _miniRow(Icons.warning_amber_rounded, '$customersWithOutstanding owe money', AppColors.warning),
-              ],
+          child: InkWell(
+            onTap: onCustomerTap,
+            borderRadius: BorderRadius.circular(16),
+            child: SectionCard(
+              title: 'Customers',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('$totalCustomers',
+                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                  const Text('Total customers',
+                      style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                  const SizedBox(height: 10),
+                  _miniRow(Icons.person_add_alt_1_rounded, '+$newCustomersThisMonth this month', AppColors.success),
+                  _miniRow(Icons.warning_amber_rounded, '$customersWithOutstanding owe money', AppColors.warning),
+                ],
+              ),
             ),
           ),
         ),
         const SizedBox(width: 12),
         Expanded(
-          child: SectionCard(
-            title: 'Suppliers',
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('$totalSuppliers',
-                    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-                const Text('Total suppliers',
-                    style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
-                const SizedBox(height: 10),
-                _miniRow(Icons.check_circle_outline_rounded, '$activeSuppliers active', AppColors.success),
-                _miniRow(Icons.payments_outlined, 'Owe ${currency.format(outstandingSupplierPayments)}', AppColors.debit),
-              ],
+          child: InkWell(
+            onTap: onSupplierTap,
+            borderRadius: BorderRadius.circular(16),
+            child: SectionCard(
+              title: 'Suppliers',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('$totalSuppliers',
+                      style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                  const Text('Total suppliers',
+                      style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                  const SizedBox(height: 10),
+                  _miniRow(Icons.check_circle_outline_rounded, '$activeSuppliers active', AppColors.success),
+                  _miniRow(Icons.payments_outlined, 'Owe ${currency.format(outstandingSupplierPayments)}', AppColors.debit),
+                ],
+              ),
             ),
           ),
         ),

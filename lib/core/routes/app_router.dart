@@ -3,10 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../presentation/providers/auth_provider.dart';
 import '../../presentation/screens/splash_screen.dart';
-import '../../presentation//screens/login_screen.dart';
+import '../../presentation/screens/login_screen.dart';
 import '../../presentation/screens/register_screen.dart';
 import '../../presentation/screens/forgot_password_screen.dart';
 import '../../presentation/screens/dashboard/dashboard_screen.dart';
+import '../../presentation/screens/customer_list_screen.dart';
+import '../../presentation/screens/supplier_list_screen.dart';
+import '../../presentation/screens/business_switcher_screen.dart';
+import '../../presentation/screens/khata_screen.dart';
+import '../../presentation/screens/cash_book_screen.dart';
+import '../../presentation/screens/bank_accounts_screen.dart';
+import '../../presentation/screens/Inventory screen.dart';
 
 /// Central navigation graph for the whole app.
 /// Using go_router (per SRS 1.11.6) instead of Navigator.push everywhere
@@ -46,6 +53,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           path: '/forgot-password',
           builder: (_, __) => const ForgotPasswordScreen()),
       GoRoute(path: '/dashboard', builder: (_, __) => const DashboardScreen()),
+      GoRoute(path: '/customers', builder: (_, __) => const CustomerListScreen()),
+      GoRoute(path: '/suppliers', builder: (_, __) => const SupplierListScreen()),
+      GoRoute(path: '/businesses', builder: (_, __) => const BusinessSwitcherScreen()),
+      GoRoute(path: '/khata', builder: (_, __) => const KhataScreen()),
+      GoRoute(path: '/cashbook', builder: (_, __) => const CashBookScreen()),
+      GoRoute(path: '/bankbook', builder: (_, __) => const BankAccountsScreen()),
+      GoRoute(path: '/inventory', builder: (_, __) => const InventoryScreen()),
     ],
   );
 });

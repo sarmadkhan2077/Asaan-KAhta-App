@@ -22,7 +22,7 @@ class CashFlowSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final currency = NumberFormat.currency(symbol: 'Rs. ', decimalDigits: 0);
-    final maxVal = (cashInflow > cashOutflow ? cashInflow : cashOutflow).clamp(1, double.infinity);
+    final maxVal = (cashInflow > cashOutflow ? cashInflow : cashOutflow).clamp(1.0, double.infinity);
 
     return SectionCard(
       title: 'Cash Flow',
