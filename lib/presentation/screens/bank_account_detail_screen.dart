@@ -4,7 +4,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../core/widgets/status_badge.dart';
-import '../../feature/bankbook/bank models.dart';
+import '../../feature/bankbook/bank_models.dart';
 import '../providers/bank_provider.dart';
 import 'add_bank_transaction_screen.dart';
 import 'bank_reconciliation_screen.dart';

@@ -114,7 +114,8 @@ class InventoryState {
 /// point via the generic movement-recording methods below.
 class InventoryNotifier extends StateNotifier<InventoryState> {
   InventoryNotifier() : super(const InventoryState()) {
-    _loadMockData();
+    // Start with empty inventory; real data will be provided by repositories.
+    state = state.copyWith(isLoading: false);
   }
 
   int _nextProductId = 1004;

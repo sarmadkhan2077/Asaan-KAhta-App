@@ -4,8 +4,8 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_textfield.dart';
-import '../../../auth/presentation/providers/auth_provider.dart';
-import '../../domain/inventory_models.dart';
+import '../../../presentation/providers/auth_provider.dart';
+import '../../feature/inventory/inventory_models.dart';
 import '../providers/inventory_provider.dart';
 
 /// FR-INV-008 – Stock Adjustment. Every adjustment requires Quantity,
@@ -55,7 +55,7 @@ class _StockAdjustmentScreenState extends ConsumerState<StockAdjustmentScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const AppBar(title: Text('Adjust Stock')),
+      appBar: AppBar(title: const Text('Adjust Stock')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),

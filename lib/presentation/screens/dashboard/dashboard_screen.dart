@@ -2,25 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../core/constants/app_colors.dart';
-import '../../feature/dashboard/domain/dashboard_models.dart';
-import '../presentation/providers/dashboard_provider.dart';
-import '../core/widgets/dashboard_app_bar.dart';
-import '../core/widgets/financial_summary_section.dart';
-import '../widgets/customer_supplier_section.dart';
-import '../widgets/inventory_summary_section.dart';
-import '../widgets/recent_transactions_section.dart';
-import '../widgets/sales_analytics_chart.dart';
-import '../widgets/expense_analytics_chart.dart';
-import '../widgets/profit_loss_section.dart';
-import '../widgets/cash_flow_section.dart';
-import '../widgets/pending_payments_section.dart';
-import '../widgets/low_stock_alerts_section.dart';
-import '../widgets/notifications_section.dart';
-import '../widgets/quick_actions_section.dart';
-import '../widgets/business_health_section.dart';
-import '../../../presentation/providers/auth_provider.dart';
-import '../../../presentation/providers/business_provider.dart';
-import '../../../presentation/screens/business_switcher_screen.dart';
+import '../../../feature/dashboard/domain/dashboard_models.dart';
+import '../../providers/dashboard_provider.dart';
+import '../../../../core/widgets/dashboard_app_bar.dart';
+import '../../../../core/widgets/financial_summary_section.dart';
+import '../../../../core/widgets/customer_supplier_section.dart';
+import '../../../../core/widgets/inventory_summary_section.dart';
+import '../../../../core/widgets/recent_transaction_section.dart';
+import '../../../../core/widgets/sales_analytics_chart.dart';
+import '../../../../core/widgets/expense_analytics_chart.dart';
+import '../../../../core/widgets/profit_loss_section.dart';
+import '../../../../core/widgets/cash_flow_section.dart';
+import '../../../../core/widgets/pending_payment_section.dart';
+import '../../../../core/widgets/low_stock_alert_section.dart';
+import '../../../../core/widgets/notification_section.dart';
+import '../../../../core/widgets/quick_action_section.dart';
+import '../../../../core/widgets/business_health_section.dart';
+import '../../providers/auth_provider.dart';
+import '../../providers/business_provider.dart';
+import '../business_switcher_screen.dart';
 
 /// The central home screen of the app (SRS 2.3 – Dashboard Module).
 /// Assembles every FR-DASH-xxx widget, applies role-based visibility
@@ -203,7 +203,12 @@ class DashboardScreen extends ConsumerWidget {
         context.push('/inventory');
         break;
       case 'Record Sale':
+      case 'Create Invoice':
+        context.push('/sales');
+        break;
       case 'Record Purchase':
+        context.push('/purchases');
+        break;
       case 'Record Payment':
         context.push('/khata');
         break;

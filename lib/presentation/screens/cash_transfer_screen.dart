@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/constants/app_colors.dart';
-import '../../../../core/utils/validators.dart';
-import '../../../../core/widgets/custom_button.dart';
-import '../../../../core/widgets/custom_textfield.dart';
-import '../../../presentation/providers/auth_provider.dart';
-import '../../../presentation/providers/cash_provider.dart';
-import '../../../feature/cashbook/cash_models.dart';
+import '../../core/constants/app_colors.dart';
+import '../../core/utils/validators.dart';
+import '../../core/widgets/custom_button.dart';
+import '../../core/widgets/custom_textfield.dart';
+import '../providers/auth_provider.dart';
+import '../providers/cash_provider.dart';
+import '../../feature/cashbook/cash_models.dart';
 import '../providers/bank_provider.dart';
+import '../../feature/bankbook/bank_models.dart';
 
 /// FR-CASH-008 / FR-BANK-007 / FR-BANK-008 – Cash <-> Bank Transfer.
 /// This is the one screen in the whole app that deliberately calls
@@ -87,10 +88,12 @@ class _CashTransferScreenState extends ConsumerState<CashTransferScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final accounts = ref.watch(bankProvider).accounts.where((a) => a.status.allowsTransactions).toList();
+    final accounts = ref.watch(bankProvider).accounts.where((a) => a.status == BankAccountStatus.active).toList();
 
     return Scaffold(
-      appBar: const AppBar(title: Text('Cash ↔ Bank Transfer')),
+      appBar: AppBar(
+        title: const Text('Cash ↔ Bank Transfer'),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),
@@ -121,7 +124,7 @@ class _CashTransferScreenState extends ConsumerState<CashTransferScreen> {
                 const SizedBox(height: 20),
 
                 DropdownButtonFormField<String>(
-                  value: _selectedAccountId,
+                  initialValue: _selectedAccountId,
                   decoration: InputDecoration(labelText: 'Bank Account', prefixIcon: const Icon(Icons.account_balance_outlined), border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
                   items: accounts.map((a) => DropdownMenuItem(value: a.id, child: Text('${a.bankName} · ${a.maskedAccountNumber}', style: const TextStyle(fontSize: 13)))).toList(),
                   onChanged: (v) => setState(() => _selectedAccountId = v),

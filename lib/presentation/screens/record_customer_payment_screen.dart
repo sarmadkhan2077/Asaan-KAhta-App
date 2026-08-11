@@ -50,7 +50,7 @@ class _RecordCustomerPaymentScreenState extends ConsumerState<RecordCustomerPaym
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppBar(title: Text('Record Payment')),
+      appBar: AppBar(title: const Text('Record Payment')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),

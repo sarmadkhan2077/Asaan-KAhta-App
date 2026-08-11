@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../feature/bankbook/bank models.dart';
+import '../../feature/bankbook/bank_models.dart';
 
 class BankState {
   final List<BankAccount> accounts;
@@ -71,7 +71,8 @@ class BankState {
 /// a business can have multiple bank accounts (FR-BANK-001, 021).
 class BankNotifier extends StateNotifier<BankState> {
   BankNotifier() : super(const BankState()) {
-    _loadMockData();
+    // Start with no bank accounts; real accounts should be loaded from the backend.
+    state = state.copyWith(isLoading: false);
   }
 
   int _nextAccountId = 302;

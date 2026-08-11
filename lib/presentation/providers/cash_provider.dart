@@ -130,7 +130,8 @@ class CashState {
 /// recalculated immediately after transaction changes").
 class CashNotifier extends StateNotifier<CashState> {
   CashNotifier() : super(const CashState()) {
-    _loadMockData();
+    // Disable mock cash transactions; start with empty state until backend is used.
+    state = state.copyWith(isLoading: false);
   }
 
   int _nextId = 3005;

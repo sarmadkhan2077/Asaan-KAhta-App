@@ -1,5 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../feature/purchase/purchase models.dart';
+import '../../feature/purchase/Purchase_models.dart';
 import '../../../presentation/providers/inventory_provider.dart';
 import '../../../feature/inventory/inventory_models.dart';
 import '../../../presentation/providers/khata_provider.dart';

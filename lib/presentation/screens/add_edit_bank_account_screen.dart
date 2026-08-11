@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_textfield.dart';
-import '../../feature/bankbook/bank models.dart';
+import '../../feature/bankbook/bank_models.dart';
 import '../providers/bank_provider.dart';
 
 /// FR-BANK-001 (Add) + FR-BANK-002 (Edit). Opening Balance is only

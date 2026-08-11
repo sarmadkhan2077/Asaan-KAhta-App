@@ -13,7 +13,13 @@ import '../../presentation/screens/business_switcher_screen.dart';
 import '../../presentation/screens/khata_screen.dart';
 import '../../presentation/screens/cash_book_screen.dart';
 import '../../presentation/screens/bank_accounts_screen.dart';
-import '../../presentation/screens/Inventory screen.dart';
+import '../../presentation/screens/inventory_screen.dart';
+import '../../presentation/screens/sales_invoice_list_screen.dart';
+import '../../presentation/screens/purchase_invoice_list_screen.dart';
+import '../../presentation/screens/expense_list_screen.dart';
+import '../../presentation/screens/reports_hub_screen.dart';
+import '../../presentation/screens/notification_center_screen.dart';
+import '../../presentation/screens/settings_screen.dart';
 
 /// Central navigation graph for the whole app.
 /// Using go_router (per SRS 1.11.6) instead of Navigator.push everywhere
@@ -60,6 +66,8 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/cashbook', builder: (_, __) => const CashBookScreen()),
       GoRoute(path: '/bankbook', builder: (_, __) => const BankAccountsScreen()),
       GoRoute(path: '/inventory', builder: (_, __) => const InventoryScreen()),
+      GoRoute(path: '/sales', builder: (_, __) => const SalesInvoiceListScreen()),
+      GoRoute(path: '/purchases', builder: (_, __) => const PurchaseInvoiceListScreen()),
     ],
   );
 });

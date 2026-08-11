@@ -5,8 +5,8 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_textfield.dart';
-import '../providers/auth_provider.dart';
-import '../../feature/kahta/domain/khata_models.dart';
+import '../../presentation/providers/auth_provider.dart';
+import '../../feature/khata/domain/khata_models.dart';
 import '../providers/khata_provider.dart';
 
 /// FR-LEDGER-003 – View Ledger entry (full detail)

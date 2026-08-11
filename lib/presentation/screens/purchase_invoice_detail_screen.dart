@@ -3,9 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/custom_button.dart';
-import '../../../../shared/widgets/status_badge.dart';
-import '../../../auth/presentation/providers/auth_provider.dart';
-import '../../domain/purchase_models.dart';
+import '../../../core/widgets/status_badge.dart';
+import '../providers/auth_provider.dart';
+import '../../feature/purchase/Purchase_models.dart';
 import '../providers/purchase_provider.dart';
 
 /// FR-PUR-004 (view) + FR-PUR-014 (Return) + FR-PUR-015 (Cancel)

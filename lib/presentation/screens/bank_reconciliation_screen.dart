@@ -50,7 +50,7 @@ class _BankReconciliationScreenState extends ConsumerState<BankReconciliationScr
     final currency = NumberFormat.currency(symbol: 'Rs. ', decimalDigits: 0);
 
     return Scaffold(
-      appBar: const AppBar(title: Text('Bank Reconciliation')),
+      appBar: AppBar(title: const Text('Bank Reconciliation')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),

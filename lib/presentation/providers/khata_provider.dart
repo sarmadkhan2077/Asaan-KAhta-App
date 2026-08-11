@@ -120,7 +120,8 @@ class KhataState {
 /// we built earlier would actually be reading.
 class KhataNotifier extends StateNotifier<KhataState> {
   KhataNotifier() : super(const KhataState()) {
-    _loadMockData();
+    // Disable mock ledger entries — real data will be fetched from backend.
+    state = state.copyWith(isLoading: false);
   }
 
   /// FR-LEDGER-002: running balance per party, kept in memory so each

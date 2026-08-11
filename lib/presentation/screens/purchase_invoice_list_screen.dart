@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/constants/app_colors.dart';
-import '../../../../shared/widgets/status_badge.dart';
+import '../../../../core/widgets/status_badge.dart';
+
+import '../../../feature/purchase/Purchase_models.dart';
 import '../providers/purchase_provider.dart';
 import 'create_purchase_invoice_screen.dart';
 import 'purchase_invoice_detail_screen.dart';

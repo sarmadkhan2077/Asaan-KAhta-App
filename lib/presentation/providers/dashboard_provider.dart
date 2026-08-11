@@ -108,7 +108,8 @@ class DashboardState {
 /// per FR-DASH-019) when the backend is wired up.
 class DashboardNotifier extends StateNotifier<DashboardState> {
   DashboardNotifier() : super(const DashboardState()) {
-    loadDashboard();
+    // Do not populate mock dashboard data — leave data null until real repo is wired.
+    state = state.copyWith(isLoading: false);
   }
 
   Future<void> loadDashboard() async {

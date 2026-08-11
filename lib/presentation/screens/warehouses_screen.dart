@@ -4,7 +4,7 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_textfield.dart';
-import '../../domain/inventory_models.dart';
+import '../../feature/inventory/inventory_models.dart';
 import '../providers/inventory_provider.dart';
 
 /// FR-INV-013 – Warehouse Management: list + add. Each product is
@@ -19,7 +19,7 @@ class WarehousesScreen extends ConsumerWidget {
     final products = ref.watch(inventoryProvider).products;
 
     return Scaffold(
-      appBar: const AppBar(title: Text('Warehouses')),
+      appBar: AppBar(title: const Text('Warehouses')),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showAddWarehouseSheet(context, ref),
         icon: const Icon(Icons.add_business_outlined),

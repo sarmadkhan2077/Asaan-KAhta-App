@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/constants/app_colors.dart';
-import '../../feature/kahta/domain/khata_models.dart';
+import '../../feature/khata/domain/khata_models.dart';
 
 /// FR-LEDGER-003 – one row of the unified Khata list: shows Transaction
 /// ID, party (with a Customer/Supplier badge), description, amount

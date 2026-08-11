@@ -4,8 +4,8 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_textfield.dart';
-import '../../../auth/presentation/providers/auth_provider.dart';
-import '../../domain/inventory_models.dart';
+import '../../../presentation/providers/auth_provider.dart';
+import '../../feature/inventory/inventory_models.dart';
 import '../providers/inventory_provider.dart';
 
 /// FR-INV-014 – Warehouse Transfer: reduces stock in source, increases
@@ -59,7 +59,7 @@ class _WarehouseTransferScreenState extends ConsumerState<WarehouseTransferScree
     final currentWarehouse = ref.watch(inventoryProvider).warehouses.firstWhere((w) => w.id == widget.product.warehouseId);
 
     return Scaffold(
-      appBar: const AppBar(title: Text('Transfer Stock')),
+      appBar: AppBar(title: const Text('Transfer Stock')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),

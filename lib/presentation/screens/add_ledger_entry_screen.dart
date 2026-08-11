@@ -7,7 +7,7 @@ import '../../../../core/widgets/custom_textfield.dart';
 import '../providers/auth_provider.dart';
 import '../providers/customer_provider.dart';
 import '../providers/supplier_provider.dart';
-import '../../feature/kahta/domain/khata_models.dart';
+import '../../feature/khata/domain/khata_models.dart';
 import '../providers/khata_provider.dart';
 
 /// FR-LEDGER-001 – Create Ledger Entry.

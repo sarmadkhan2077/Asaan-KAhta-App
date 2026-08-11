@@ -5,12 +5,12 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_textfield.dart';
-import '../../../auth/presentation/providers/auth_provider.dart';
-import '../../../customer/presentation/providers/customer_provider.dart';
-import '../../../inventory/presentation/providers/inventory_provider.dart';
-import '../../../inventory/domain/inventory_models.dart';
-import '../../../bankbook/presentation/providers/bank_provider.dart';
-import '../../domain/sales_models.dart';
+import '../providers/auth_provider.dart';
+import '../providers/customer_provider.dart';
+import '../providers/inventory_provider.dart';
+import '../../feature/inventory/inventory_models.dart';
+import '../providers/bank_provider.dart';
+import '../../feature/sales/sales_models.dart';
 import '../providers/sales_provider.dart';
 
 /// FR-SALES-001 – Create Sales Invoice (the module's central screen).
@@ -94,7 +94,7 @@ class _CreateSalesInvoiceScreenState extends ConsumerState<CreateSalesInvoiceScr
     final bankAccounts = ref.watch(bankProvider).accounts;
 
     return Scaffold(
-      appBar: const AppBar(title: Text('New Sales Invoice')),
+      appBar: AppBar(title: const Text('New Sales Invoice')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),

@@ -59,7 +59,7 @@ class _CashReconciliationScreenState extends ConsumerState<CashReconciliationScr
     final currency = NumberFormat.currency(symbol: 'Rs. ', decimalDigits: 0);
 
     return Scaffold(
-      appBar: const AppBar(title: Text('Cash Reconciliation')),
+      appBar: AppBar(title: const Text('Cash Reconciliation')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),

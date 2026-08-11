@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/custom_button.dart';
-import '../../feature/kahta/domain/khata_models.dart';
+import '../../feature/khata/domain/khata_models.dart';
 import '../../presentation/providers/khata_provider.dart' as provider;
 
 /// FR-LEDGER-007 – Filter Ledger: Party Type, Direction (Credit/Debit),

@@ -79,7 +79,8 @@ class CustomerState {
 /// the method signatures already match what screens need.
 class CustomerNotifier extends StateNotifier<CustomerState> {
   CustomerNotifier() : super(const CustomerState()) {
-    _loadMockCustomers();
+    // Start with empty real-backed state; replace mock generator with repository calls later.
+    state = state.copyWith(isLoading: false);
   }
 
   int _nextId = 105;

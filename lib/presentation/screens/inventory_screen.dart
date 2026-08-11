@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/constants/app_colors.dart';
-import '../../domain/inventory_models.dart';
+import '../../feature/inventory/inventory_models.dart';
 import '../providers/inventory_provider.dart';
 import 'add_edit_product_screen.dart';
 import 'product_detail_screen.dart';

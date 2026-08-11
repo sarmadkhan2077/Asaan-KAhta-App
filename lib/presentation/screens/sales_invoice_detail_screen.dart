@@ -3,9 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/custom_button.dart';
-import '../../../../shared/widgets/status_badge.dart';
-import '../../../auth/presentation/providers/auth_provider.dart';
-import '../../domain/sales_models.dart';
+import '../../../core/widgets/status_badge.dart';
+import '../providers/auth_provider.dart';
+import '../../feature/sales/sales_models.dart';
 import '../providers/sales_provider.dart';
 
 /// FR-SALES-001 (view) + FR-SALES-014 (Return) + FR-SALES-015 (Cancel)

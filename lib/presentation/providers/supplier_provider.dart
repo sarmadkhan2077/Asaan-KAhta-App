@@ -68,7 +68,8 @@ class SupplierState {
 /// shape). Swap mock data / mutations for Supabase calls later.
 class SupplierNotifier extends StateNotifier<SupplierState> {
   SupplierNotifier() : super(const SupplierState()) {
-    _loadMockSuppliers();
+    // Disable mock supplier data; real data should be loaded from backend repository.
+    state = state.copyWith(isLoading: false);
   }
 
   int _nextId = 205;

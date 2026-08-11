@@ -47,7 +47,7 @@ class _InviteTeamMemberScreenState extends ConsumerState<InviteTeamMemberScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar:  AppBar(title: Text('Invite Team Member')),
+      appBar: AppBar(title: const Text('Invite Team Member')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),

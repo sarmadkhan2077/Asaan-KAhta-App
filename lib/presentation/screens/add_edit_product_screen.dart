@@ -4,8 +4,8 @@ import '../../../../core/constants/app_colors.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_textfield.dart';
-import '../../../auth/presentation/providers/auth_provider.dart';
-import '../../domain/inventory_models.dart';
+import '../../../presentation/providers/auth_provider.dart';
+import '../../feature/inventory/inventory_models.dart';
 import '../providers/inventory_provider.dart';
 
 /// FR-INV-001 (Add) + FR-INV-002 (Edit). Per FR-INV-002, stock is NOT

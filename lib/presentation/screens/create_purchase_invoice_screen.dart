@@ -4,12 +4,12 @@ import 'package:intl/intl.dart';
 import '../../../../core/constants/app_colors.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/custom_textfield.dart';
-import '../../../auth/presentation/providers/auth_provider.dart';
-import '../../../supplier/presentation/providers/supplier_provider.dart';
-import '../../../inventory/presentation/providers/inventory_provider.dart';
-import '../../../inventory/domain/inventory_models.dart';
-import '../../../bankbook/presentation/providers/bank_provider.dart';
-import '../../domain/purchase_models.dart';
+import '../providers/auth_provider.dart';
+import '../providers/supplier_provider.dart';
+import '../providers/inventory_provider.dart';
+import '../../feature/inventory/inventory_models.dart';
+import '../providers/bank_provider.dart';
+import '../../feature/purchase/Purchase_models.dart';
 import '../providers/purchase_provider.dart';
 
 /// FR-PUR-001 – Create Purchase Invoice (goods received + supplier bill).
@@ -77,7 +77,7 @@ class _CreatePurchaseInvoiceScreenState extends ConsumerState<CreatePurchaseInvo
     final bankAccounts = ref.watch(bankProvider).accounts;
 
     return Scaffold(
-      appBar: const AppBar(title: Text('New Purchase Invoice')),
+      appBar: AppBar(title: const Text('New Purchase Invoice')),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(20),

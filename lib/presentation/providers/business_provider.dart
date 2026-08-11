@@ -37,7 +37,8 @@ class BusinessState {
 /// modules own will be created by THEIR providers once built.
 class BusinessNotifier extends StateNotifier<BusinessState> {
   BusinessNotifier() : super(const BusinessState()) {
-    _loadMockBusinesses();
+    // Remove frontend mock data; real data will come from repositories (Supabase).
+    state = state.copyWith(isLoading: false);
   }
 
   int _nextId = 3;
