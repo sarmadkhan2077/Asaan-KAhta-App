@@ -1,8 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../feature/expense/expense_models.dart';
+import '../../feature/expense/data/expense_repository.dart';
 import '../../../presentation/providers/cash_provider.dart';
 import '../../../feature/cashbook/cash_models.dart';
 import '../../../presentation/providers/bank_provider.dart';
+import 'business_provider.dart';
+import 'auth_provider.dart';
 
 class ExpenseState {
   final List<Expense> expenses;
@@ -75,28 +78,28 @@ class ExpenseState {
 /// expense is recorded but financially invisible until approved).
 class ExpenseNotifier extends StateNotifier<ExpenseState> {
   final Ref ref;
+  final ExpenseRepository _repo = ExpenseRepository();
   ExpenseNotifier(this.ref) : super(const ExpenseState()) {
-    // Disable mock expense seeding; keep categories/budgets empty until backend is wired.
-    state = state.copyWith(isLoading: false);
+    _load();
+    ref.listen(businessProvider, (_, __) => _load());
   }
 
-  int _nextId = 6003;
-  int _nextReimbursementId = 1;
-
-  Future<void> _loadMockData() async {
-    await Future.delayed(const Duration(milliseconds: 400));
-    final now = DateTime.now();
-    state = state.copyWith(
-      isLoading: false,
-      categories: [...kDefaultExpenseCategories],
-      budgets: const [ExpenseBudget(category: 'Rent', monthlyLimit: 20000), ExpenseBudget(category: 'Marketing', monthlyLimit: 15000)],
-    );
-    await recordExpense(title: 'Office Rent - Monthly', category: 'Rent', amount: 15000, paymentMethod: ExpensePaymentMethod.cash, date: now.subtract(const Duration(hours: 5)), createdBy: 'Ahmed Raza');
-    await recordExpense(title: 'Delivery Van Fuel', category: 'Fuel', amount: 3500, paymentMethod: ExpensePaymentMethod.cash, date: now.subtract(const Duration(days: 1, hours: 2)), createdBy: 'Ahmed Raza');
+  Future<void> _load() async {
+    state = state.copyWith(isLoading: true);
+    final businessId = ref.read(businessProvider).currentBusinessId;
+    if (businessId == null) {
+      state = state.copyWith(isLoading: false, expenses: [], categories: [], budgets: []);
+      return;
+    }
+    try {
+      final expenses = await _repo.fetchAll(businessId);
+      final budgets = await _repo.fetchBudgets(businessId);
+      state = state.copyWith(isLoading: false, expenses: expenses, budgets: budgets, categories: state.categories);
+    } catch (e) {
+      state = state.copyWith(isLoading: false);
+    }
   }
 
-  /// FR-EXP-001 – Record Expense (defaults to Approved for immediate
-  /// bookkeeping unless the caller explicitly starts an approval flow).
   Future<void> recordExpense({
     required String title,
     required String category,
@@ -108,25 +111,30 @@ class ExpenseNotifier extends StateNotifier<ExpenseState> {
     bool requiresApproval = false,
     bool isRecurring = false,
     RecurringFrequency? recurringFrequency,
-    required String createdBy,
     String? bankAccountId,
   }) async {
-    final id = 'EXP-${_nextId++}';
-    final status = requiresApproval ? ExpenseStatus.pendingApproval : ExpenseStatus.approved;
-    final expense = Expense(
-      id: id, title: title, category: category, amount: amount, paymentMethod: paymentMethod, date: date,
-      vendor: vendor, notes: notes, status: status, isRecurring: isRecurring, recurringFrequency: recurringFrequency,
-      createdBy: createdBy, createdAt: DateTime.now(),
+    final businessId = ref.read(businessProvider).currentBusinessId;
+    if (businessId == null) return;
+    final createdBy = ref.read(authProvider).userName ?? 'system';
+    await _repo.recordExpense(
+      businessId: businessId,
+      title: title,
+      category: category,
+      amount: amount,
+      paymentMethod: paymentMethod,
+      date: date,
+      vendor: vendor,
+      notes: notes,
+      requiresApproval: requiresApproval,
+      isRecurring: isRecurring,
+      recurringFrequency: recurringFrequency,
+      createdBy: createdBy,
+      bankAccountId: bankAccountId,
     );
-    state = state.copyWith(expenses: [...state.expenses, expense]);
-
-    if (status.affectsFinancials) {
-      await _postToFinancials(expense, bankAccountId: bankAccountId);
-    }
+    await _load();
   }
 
   Future<void> _postToFinancials(Expense expense, {String? bankAccountId}) async {
-    // FR-EXP-010/011 – Cash Book / Bank Book integration
     if (expense.paymentMethod == ExpensePaymentMethod.cash) {
       await ref.read(cashProvider.notifier).recordTransaction(
         type: CashTransactionType.expense, category: expense.category, amount: expense.amount, date: expense.date,
@@ -137,51 +145,49 @@ class ExpenseNotifier extends StateNotifier<ExpenseState> {
     }
   }
 
-  /// FR-EXP-005 – Approve a Pending expense (this is when it actually
-  /// hits the books, per Business Rule 3).
   Future<void> approveExpense(String expenseId, {String? bankAccountId}) async {
-    final expense = state.expenses.firstWhere((e) => e.id == expenseId);
-    final updated = expense.copyWith(status: ExpenseStatus.approved);
-    state = state.copyWith(expenses: [for (final e in state.expenses) if (e.id == expenseId) updated else e]);
-    await _postToFinancials(updated, bankAccountId: bankAccountId);
+    final approvedBy = ref.read(authProvider).userName ?? 'system';
+    await _repo.approveExpense(expenseId, bankAccountId: bankAccountId, approvedBy: approvedBy);
+    await _load();
   }
 
   Future<void> rejectExpense(String expenseId) async {
-    state = state.copyWith(expenses: [for (final e in state.expenses) if (e.id == expenseId) e.copyWith(status: ExpenseStatus.rejected) else e]);
+    await _repo.rejectExpense(expenseId);
+    await _load();
   }
 
-  /// FR-EXP-004 – Delete Expense (financial reversal noted, not
-  /// automatically reversed in Cash/Bank Book here — flagged as the
-  /// same manual-review seam Sales/Purchase cancellations handle).
   Future<void> deleteExpense(String expenseId) async {
-    state = state.copyWith(expenses: state.expenses.where((e) => e.id != expenseId).toList());
+    await _repo.deleteExpense(expenseId);
+    await _load();
   }
 
-  void addCategory(String name) => state = state.copyWith(categories: [...state.categories, name]);
+  Future<void> addCategory(String name) async {
+    final businessId = ref.read(businessProvider).currentBusinessId;
+    if (businessId == null) return;
+    await _repo.addCategory(businessId, name);
+    await _load();
+  }
+
   void setSearchQuery(String q) => state = state.copyWith(searchQuery: q);
 
-  /// FR-EXP-012 – set/update a category budget
-  void setBudget(String category, double monthlyLimit) {
-    final others = state.budgets.where((b) => b.category != category).toList();
-    state = state.copyWith(budgets: [...others, ExpenseBudget(category: category, monthlyLimit: monthlyLimit)]);
+  Future<void> setBudget(String category, double monthlyLimit) async {
+    final businessId = ref.read(businessProvider).currentBusinessId;
+    if (businessId == null) return;
+    await _repo.setBudget(businessId, category, monthlyLimit);
+    await _load();
   }
 
-  /// FR-EXP-014 – Submit reimbursement request
   Future<void> submitReimbursement({required String employeeName, required String description, required double amount}) async {
-    final request = ReimbursementRequest(id: 'RB-${_nextReimbursementId++}', employeeName: employeeName, description: description, amount: amount, submittedAt: DateTime.now());
-    state = state.copyWith(reimbursements: [...state.reimbursements, request]);
+    final businessId = ref.read(businessProvider).currentBusinessId;
+    final submittedBy = ref.read(authProvider).userName ?? 'system';
+    if (businessId == null) return;
+    await _repo.submitReimbursement(businessId, employeeName: employeeName, description: description, amount: amount, submittedBy: submittedBy);
+    await _load();
   }
 
-  /// FR-EXP-014 – Approve reimbursement -> becomes a real expense
   Future<void> approveReimbursement(String requestId, {required String approvedBy}) async {
-    final request = state.reimbursements.firstWhere((r) => r.id == requestId);
-    state = state.copyWith(
-      reimbursements: [for (final r in state.reimbursements) if (r.id == requestId) r.copyWith(status: ExpenseStatus.approved) else r],
-    );
-    await recordExpense(
-      title: 'Reimbursement: ${request.employeeName}', category: 'Miscellaneous', amount: request.amount,
-      paymentMethod: ExpensePaymentMethod.cash, date: DateTime.now(), vendor: request.employeeName, createdBy: approvedBy,
-    );
+    await _repo.approveReimbursement(requestId, approvedBy: approvedBy);
+    await _load();
   }
 }
 
